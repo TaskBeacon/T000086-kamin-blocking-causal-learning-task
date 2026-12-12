@@ -77,7 +77,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     accuracy = (
         sum(bool(row.get("correct")) for row in answered) / len(answered)
         if answered
-        else 0.0
+        else None
     )
     ratings = {
         str(row.get("cue_roles")): row.get("causal_rating")
@@ -89,7 +89,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     available_controls = [float(value) for value in controls if value is not None]
     control_mean = (
         sum(available_controls) / len(available_controls)
-        if available_controls
+        if len(available_controls) == 2
         else None
     )
     blocking_score = (

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased · 2026-12-13
+
+- The primary contrast requires all three ratings B, C and D. Zero is a valid rating. Missing controls leave the contrast undefined. Prediction accuracy uses answered learning trials only. Each participant ID rotates the twelve food labels, and both runners use the same per-phase Python shuffle.
+
 ## [0.1.0] - 2026-08-01
 
 ### Added

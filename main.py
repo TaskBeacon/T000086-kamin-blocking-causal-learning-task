@@ -65,7 +65,7 @@ def run(options):
 
     with scope:
         if options.mode == "qa":
-            subject = {"subject_id": "qa086"}
+            subject = {"subject_id": "qa"}
         elif options.mode == "sim":
             subject = {"subject_id": str(context.session.participant_id or "sim086")}
         else:
@@ -73,13 +73,14 @@ def run(options):
 
         settings = TaskSettings.from_dict(config["task_config"])
         settings.add_subinfo(subject)
+        settings.run_mode = options.mode
         if output_dir is not None:
             settings.save_path = str(output_dir)
-        if options.mode == "qa" and output_dir is not None:
+        if output_dir is not None:
             output_dir.mkdir(parents=True, exist_ok=True)
-            settings.res_file = str(output_dir / "qa_trace.csv")
-            settings.log_file = str(output_dir / "qa_psychopy.log")
-            settings.json_file = str(output_dir / "qa_settings.json")
+            settings.res_file = str(output_dir / f"{options.mode}_trace.csv")
+            settings.log_file = str(output_dir / f"{options.mode}_psychopy.log")
+            settings.json_file = str(output_dir / f"{options.mode}_settings.json")
 
         settings.triggers = config["trigger_config"]
         triggers = (
@@ -112,7 +113,7 @@ def run(options):
         StimUnit("good_bye", win, kb, runtime=triggers).add_stim(
             bank.get_and_format(
                 "good_bye",
-                prediction_accuracy=f"{metrics['prediction_accuracy']:.1%}",
+                prediction_accuracy="--" if metrics["prediction_accuracy"] is None else f"{metrics['prediction_accuracy']:.1%}",
                 blocked_rating="--" if metrics["blocked_rating"] is None else metrics["blocked_rating"],
                 control_mean="--" if metrics["control_mean"] is None else f"{metrics['control_mean']:.2f}",
                 blocking_score="--" if metrics["blocking_score"] is None else f"{metrics['blocking_score']:.2f}",

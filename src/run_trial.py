@@ -66,6 +66,9 @@ def run_trial(
     block_name = str(block_id or plan.stage)
     data: dict[str, Any] = {
         "trial_id": trial_id,
+        "subject_id": settings.subject_id,
+        "run_mode": settings.run_mode,
+        "phase": "causal_rating" if plan.is_test else "prediction",
         "block_id": block_name,
         "block_idx": int(block_idx or 0),
         **plan.to_dict(),
@@ -182,4 +185,5 @@ def run_trial(
         duration=float(settings.iti_duration),
         onset_trigger=settings.triggers.get("iti"),
     ).to_dict(data)
+    data["timed_out"] = not data["response_key"]
     return data

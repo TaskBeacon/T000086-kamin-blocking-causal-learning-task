@@ -99,3 +99,7 @@
 - Input device: mouse buttons are adapted to keyboard keys while preserving all response alternatives and scale values.
 - Fixed visual styling: outcome color/box conventions are direct, while sizes/positions are inferred for 1280×800 legibility.
 - QA/simulation profiles: one repetition of every condition (24 trials) is used for mechanism-complete smoke testing; the human profile retains all cited repetitions.
+
+### Reproducibility update
+
+The primary contrast requires all three ratings B, C and D. Zero is a valid rating. Missing controls leave the contrast undefined. Prediction accuracy uses answered learning trials only. Each participant ID rotates the twelve food labels, and both runners use the same per-phase Python shuffle.

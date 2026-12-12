@@ -59,10 +59,10 @@ class TaskSamplerResponder:
             correct = outcomes.get(str(factors.get("outcome")), "2")
             choose_correct = (self.rng.random() if self.rng else 0.0) <= self.prediction_accuracy
             key = correct if choose_correct else (self.rng.choice([k for k in keys if k != correct]) if self.rng else keys[0])
-            return Action(key=key, rt_s=0.55)
+            return Action(key=str(key), rt_s=0.025)
         if phase == "causal_rating":
             role = str(factors.get("cue_roles", ""))
-            center = 2.0 if role == "B" else 5.0 if role in {"C", "D"} else 4.0
+            center = 5.0 - self.blocking_strength if role == "B" else 5.0 if role in {"C", "D"} else 4.0
             jitter = self.rng.choice([-1, 0, 0, 1]) if self.rng else 0
-            return Action(key=str(max(0, min(8, round(center + jitter)))), rt_s=0.65)
+            return Action(key=str(max(0, min(8, round(center + jitter)))), rt_s=0.035)
         return Action(key=keys[0], rt_s=0.02)

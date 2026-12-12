@@ -106,3 +106,7 @@ python main.py sim --config config/config_sampler_sim.yaml
 - Chapman, G. B., & Robbins, S. J. (1990). Cue interaction in human contingency judgment. *Memory & Cognition, 18*, 537–545. https://doi.org/10.3758/BF03198486
 - Kruschke, J. K., & Blair, N. J. (2000). Blocking and backward blocking involve learned inattention. *Psychonomic Bulletin & Review, 7*, 636–645. https://doi.org/10.3758/BF03213001
 - Lovibond, P. F., Been, S.-L., Mitchell, C. J., Bouton, M. E., & Frohardt, R. J. (2003). Forward and backward blocking of causal judgment is enhanced by additivity of effect magnitude. *Memory & Cognition, 31*, 133–142. https://doi.org/10.3758/BF03196088
+
+## Audit notes
+
+The primary contrast requires all three ratings B, C and D. Zero is a valid rating. Missing controls leave the contrast undefined. Prediction accuracy uses answered learning trials only. Each participant ID rotates the twelve food labels, and both runners use the same per-phase Python shuffle.
